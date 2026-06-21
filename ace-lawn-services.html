@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ace Lawn Services | Forney, TX Lawn Care &amp; Landscaping</title>
+<meta name="description" content="Lawn mowing, edging, landscaping cleanups, and pet waste removal in Forney, TX. 4.9 stars on Google. Call or text for a quote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#13231a;
+    --green-deep:#1f3a2a;
+    --green-deep2:#25422f;
+    --green-mid:#3f6b4c;
+    --gold:#d9a441;
+    --gold-soft:#e7c27a;
+    --clay:#b5552f;
+    --paper:#f6f2e7;
+    --paper-line:#e1d8c2;
+    --cream:#f6f2e7;
+    --max:1120px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;}
+  .display{font-family:'Big Shoulders Display',sans-serif;font-weight:800;letter-spacing:0.01em;text-transform:uppercase;}
+  .eyebrow{
+    font-family:'Inter',sans-serif;font-weight:700;font-size:0.78rem;
+    letter-spacing:0.18em;text-transform:uppercase;color:var(--clay);
+    display:flex;align-items:center;gap:10px;margin:0 0 14px;
+  }
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--clay);display:inline-block;}
+
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(19,35,26,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .topbar .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:64px;
+  }
+  .brand{
+    font-family:'Big Shoulders Display',sans-serif;font-weight:800;
+    color:var(--cream);font-size:1.15rem;letter-spacing:0.03em;
+    text-decoration:none;text-transform:uppercase;
+  }
+  .brand span{color:var(--gold);}
+  .topbar-cta{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--gold);color:var(--ink);
+    font-weight:700;font-size:0.85rem;text-decoration:none;
+    padding:10px 16px;border-radius:3px;
+    transition:transform 0.15s ease, background 0.15s ease;
+  }
+  .topbar-cta:hover{background:var(--gold-soft);transform:translateY(-1px);}
+
+  /* ---------- Mower stripe pattern ---------- */
+  .stripes-dark{
+    background-image:repeating-linear-gradient(
+      96deg,
+      var(--green-deep) 0px, var(--green-deep) 64px,
+      var(--green-deep2) 64px, var(--green-deep2) 128px
+    );
+  }
+  .stripe-divider{
+    height:46px;
+    background-image:repeating-linear-gradient(
+      96deg,
+      var(--green-mid) 0px, var(--green-mid) 22px,
+      var(--gold) 22px, var(--gold) 24px,
+      transparent 24px, transparent 46px
+    );
+    opacity:0.35;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;color:var(--cream);
+    padding:96px 0 80px;overflow:hidden;
+  }
+  .hero .wrap{position:relative;z-index:2;}
+  .hero-eyebrow{
+    font-weight:700;font-size:0.8rem;letter-spacing:0.2em;
+    text-transform:uppercase;color:var(--gold-soft);margin:0 0 18px;
+  }
+  .hero h1{
+    margin:0 0 22px;font-size:clamp(2.6rem,7.5vw,5.4rem);
+    line-height:0.96;color:var(--cream);
+  }
+  .hero h1 em{color:var(--gold);font-style:normal;}
+  .hero p.lead{
+    font-size:clamp(1.05rem,2vw,1.25rem);max-width:560px;
+    line-height:1.55;color:#e7e2d2;margin:0 0 34px;
+  }
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-weight:700;font-size:0.95rem;text-decoration:none;
+    padding:14px 24px;border-radius:3px;border:2px solid transparent;
+    transition:transform 0.15s ease, background 0.15s ease, border-color .15s ease;
+  }
+  .btn-primary{background:var(--gold);color:var(--ink);}
+  .btn-primary:hover{background:var(--gold-soft);transform:translateY(-2px);}
+  .btn-ghost{border-color:rgba(246,242,231,0.4);color:var(--cream);}
+  .btn-ghost:hover{border-color:var(--gold);transform:translateY(-2px);}
+  .rating-badge{
+    display:inline-flex;align-items:center;gap:10px;
+    background:rgba(246,242,231,0.08);border:1px solid rgba(246,242,231,0.18);
+    padding:10px 16px;border-radius:3px;font-size:0.92rem;color:var(--cream);
+  }
+  .rating-badge .stars{display:flex;gap:2px;}
+  .rating-badge strong{color:var(--gold-soft);}
+
+  /* ---------- Section shells ---------- */
+  section{padding:84px 0;}
+  .panel-paper{background:var(--paper);}
+  .panel-deep{background:var(--green-deep);color:var(--cream);}
+  h2.section-title{
+    font-size:clamp(2rem,4.5vw,3rem);margin:0 0 14px;color:inherit;line-height:1.02;
+  }
+  .section-intro{max-width:560px;color:inherit;opacity:0.85;line-height:1.6;margin:0 0 56px;}
+  .panel-deep .section-intro{color:#e7e2d2;}
+
+  /* ---------- Services ---------- */
+  .services-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:28px;
+  }
+  .service-card{
+    position:relative;background:#fff;border:1px solid var(--paper-line);
+    border-radius:4px;padding:30px 26px 28px;overflow:hidden;
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .service-card::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:6px;
+    background-image:repeating-linear-gradient(
+      96deg, var(--green-mid) 0 14px, var(--gold) 14px 16px, transparent 16px 28px
+    );
+    transform:translateX(-100%);transition:transform 0.45s ease;
+  }
+  .service-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(19,35,26,0.12);}
+  .service-card:hover::before{transform:translateX(0);}
+  .service-num{
+    font-family:'Big Shoulders Display',sans-serif;font-weight:800;
+    font-size:0.95rem;color:var(--clay);letter-spacing:0.08em;
+  }
+  .service-card h3{
+    font-family:'Big Shoulders Display',sans-serif;font-weight:700;
+    text-transform:uppercase;font-size:1.5rem;margin:10px 0 12px;letter-spacing:0.01em;
+  }
+  .service-card p{margin:0;line-height:1.6;color:#3c3a32;font-size:0.98rem;}
+
+  /* ---------- Reviews ---------- */
+  .reviews-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:22px;
+  }
+  .review-card{
+    background:rgba(246,242,231,0.06);border:1px solid rgba(246,242,231,0.14);
+    border-radius:4px;padding:24px 26px;
+  }
+  .review-stars{display:flex;gap:3px;margin-bottom:14px;}
+  .review-card p{margin:0 0 14px;line-height:1.6;color:#ede8d8;font-size:1rem;}
+  .review-source{font-size:0.82rem;color:var(--gold-soft);font-weight:600;letter-spacing:0.03em;text-transform:uppercase;}
+
+  /* ---------- Service area / contact ---------- */
+  .area-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:start;
+  }
+  .info-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:22px;}
+  .info-list li{display:flex;gap:16px;align-items:flex-start;}
+  .info-list .ic{flex:none;width:34px;height:34px;border-radius:50%;background:var(--green-deep);color:var(--cream);display:flex;align-items:center;justify-content:center;}
+  .info-list h4{margin:0 0 4px;font-size:0.95rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--clay);font-weight:700;}
+  .info-list p{margin:0;line-height:1.55;color:#3c3a32;}
+  .contact-card{
+    background:var(--green-deep);color:var(--cream);border-radius:4px;
+    padding:38px 32px;position:relative;overflow:hidden;
+  }
+  .contact-card::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:64px;
+    background-image:repeating-linear-gradient(96deg,var(--green-mid) 0 30px, var(--green-deep2) 30px 60px);
+    opacity:0.5;z-index:0;
+  }
+  .contact-card *{position:relative;z-index:1;}
+  .contact-card h3{font-family:'Big Shoulders Display',sans-serif;font-size:1.7rem;margin:0 0 8px;text-transform:uppercase;}
+  .contact-card .phone-link{
+    display:block;font-family:'Big Shoulders Display',sans-serif;font-weight:800;
+    font-size:2.1rem;color:var(--gold);text-decoration:none;margin:14px 0 22px;letter-spacing:0.01em;
+  }
+  .contact-card .btn-row{display:flex;gap:12px;flex-wrap:wrap;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink);color:#cfc9b6;padding:36px 0;}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:0.85rem;}
+  footer .f-brand{font-family:'Big Shoulders Display',sans-serif;font-weight:800;text-transform:uppercase;color:var(--cream);letter-spacing:0.03em;}
+
+  /* ---------- Reveal animation ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity 0.6s ease, transform 0.6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:880px){
+    .services-grid{grid-template-columns:1fr;}
+    .reviews-grid{grid-template-columns:1fr;}
+    .area-grid{grid-template-columns:1fr;gap:32px;}
+  }
+  @media (max-width:560px){
+    .topbar .wrap{height:58px;}
+    .topbar-cta span.full{display:none;}
+    .hero{padding:64px 0 56px;}
+    section{padding:60px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">Ace <span>Lawn</span> Services</a>
+    <a class="topbar-cta" href="tel:+14698330749">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13 1 .36 1.99.69 2.94a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.14-1.27a2 2 0 0 1 2.11-.45c.95.33 1.94.56 2.94.69A2 2 0 0 1 22 16.92z"/></svg>
+      <span class="full">Call Now</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero stripes-dark">
+    <div class="wrap">
+      <p class="hero-eyebrow">Forney, TX &middot; Lawn Care &amp; Landscaping</p>
+      <h1 class="display">Mowed right,<br><em>every time.</em></h1>
+      <p class="lead">A local crew for mowing, edging, cleanups, and landscaping &mdash; reach out and we'll get your yard on the schedule this week.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="tel:+14698330749">Call (469) 833-0749</a>
+        <a class="btn btn-ghost" href="sms:+14698330749">Text for a Quote</a>
+      </div>
+      <div class="rating-badge">
+        <span class="stars">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#d9a441"><path d="M12 2l2.9 6.26 6.9.6-5.2 4.6 1.6 6.74L12 16.9l-6.2 3.3 1.6-6.74-5.2-4.6 6.9-.6z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#d9a441"><path d="M12 2l2.9 6.26 6.9.6-5.2 4.6 1.6 6.74L12 16.9l-6.2 3.3 1.6-6.74-5.2-4.6 6.9-.6z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#d9a441"><path d="M12 2l2.9 6.26 6.9.6-5.2 4.6 1.6 6.74L12 16.9l-6.2 3.3 1.6-6.74-5.2-4.6 6.9-.6z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#d9a441"><path d="M12 2l2.9 6.26 6.9.6-5.2 4.6 1.6 6.74L12 16.9l-6.2 3.3 1.6-6.74-5.2-4.6 6.9-.6z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#d9a441"><path d="M12 2l2.9 6.26 6.9.6-5.2 4.6 1.6 6.74L12 16.9l-6.2 3.3 1.6-6.74-5.2-4.6 6.9-.6z"/></svg>
+        </span>
+        <span><strong>4.9</strong> &middot; 13 Google reviews</span>
+      </div>
+    </div>
+  </section>
+  <div class="stripe-divider" aria-hidden="true"></div>
+
+  <!-- SERVICES -->
+  <section class="panel-paper" id="services">
+    <div class="wrap reveal">
+      <p class="eyebrow">What We Do</p>
+      <h2 class="section-title display">Three jobs, one crew.</h2>
+      <p class="section-intro">No bundled packages or fine print &mdash; tell us what the yard needs and we'll handle it.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <span class="service-num">01</span>
+          <h3 class="display">Mowing &amp; Edging</h3>
+          <p>Weekly or biweekly visits &mdash; mow, edge, trim, and clear the clippings off walkways and driveways every time.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-num">02</span>
+          <h3 class="display">Landscaping &amp; Cleanups</h3>
+          <p>Overgrown beds, seasonal cleanups, trimming, and mulch &mdash; for yards that need more than a routine mow.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-num">03</span>
+          <h3 class="display">Pet Waste Removal</h3>
+          <p>Regular pickup scheduled alongside your mow, so the yard stays useable for the whole family between visits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="panel-deep" id="reviews">
+    <div class="wrap reveal">
+      <p class="eyebrow" style="color:var(--gold-soft);">What Neighbors Say</p>
+      <h2 class="section-title display">Real yards, real reviews.</h2>
+      <p class="section-intro">A few notes from Google, lightly trimmed for space.</p>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#d9a441"><path d="M12 2l2.9 6.26 6.9.6-5.2 4.6 1.6 6.74L12 16.9l-6.2 3.3 1.6-6.74-5.2-4.6 6.9-.6z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#d9a441"><path d="M12 2l2.9 6.26 6.9.6-5.2 4.6 1.6 6.74L12 16.9l-6.2 3.3 1.6-6.74-5.2-4.6 6.9-.6z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#d9a441"><path d="M12 2l2.9 6.26 6.9.6-5.2 4.6 1.6 6.74L12 16.9l-6.2 3.3 1.6-6.74-5.2-4.6 6.9-.6z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#d9a441"><path d="M12 2l2.9 6.26 6.9.6-5.2 4.6 1.6 6.74L12 16.9l-6.2 3.3 1.6-6.74-5.2-4.6 6.9-.6z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#d9a441"><path d="M12 2l2.9 6.26 6.9.6-5.2 4.6 1.6 6.74L12 16.9l-6.2 3.3 1.6-6.74-5.2-4.6 6.9-.6z"/></svg>
+          </div>
+          <p>"Mowed, edged, and cleared every walkway when they finished &mdash; 100% recommend."</p>
+          <span class="review-source">Google Review</span>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#d9a441"><path d="M12 2l2.9 6.26 6.9.6-5.2 4.6 1.6 6.74L12 16.9l-6.2 3.3 1.6-6.74-5.2-4.6 6.9-.6z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#d9a441"><path d="M12 2l2.9 6.26 6.9.6-5.2 4.6 1.6 6.74L12 16.9l-6.2 3.3 1.6-6.74-5.2-4.6 6.9-.6z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#d9a441"><path d="M12 2l2.9 6.26 6.9.6-5.2 4.6 1.6 6.74L12 16.9l-6.2 3.3 1.6-6.74-5.2-4.6 6.9-.6z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#d9a441"><path d="M12 2l2.9 6.26 6.9.6-5.2 4.6 1.6 6.74L12 16.9l-6.2 3.3 1.6-6.74-5.2-4.6 6.9-.6z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#d9a441"><path d="M12 2l2.9 6.26 6.9.6-5.2 4.6 1.6 6.74L12 16.9l-6.2 3.3 1.6-6.74-5.2-4.6 6.9-.6z"/></svg>
+          </div>
+          <p>"Very communicative and easy to schedule &mdash; would book again without thinking twice."</p>
+          <span class="review-source">Google Review</span>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#d9a441"><path d="M12 2l2.9 6.26 6.9.6-5.2 4.6 1.6 6.74L12 16.9l-6.2 3.3 1.6-6.74-5.2-4.6 6.9-.6z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#d9a441"><path d="M12 2l2.9 6.26 6.9.6-5.2 4.6 1.6 6.74L12 16.9l-6.2 3.3 1.6-6.74-5.2-4.6 6.9-.6z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#d9a441"><path d="M12 2l2.9 6.26 6.9.6-5.2 4.6 1.6 6.74L12 16.9l-6.2 3.3 1.6-6.74-5.2-4.6 6.9-.6z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#d9a441"><path d="M12 2l2.9 6.26 6.9.6-5.2 4.6 1.6 6.74L12 16.9l-6.2 3.3 1.6-6.74-5.2-4.6 6.9-.6z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#d9a441"><path d="M12 2l2.9 6.26 6.9.6-5.2 4.6 1.6 6.74L12 16.9l-6.2 3.3 1.6-6.74-5.2-4.6 6.9-.6z"/></svg>
+          </div>
+          <p>"Took a yard that looked like it belonged in a horror movie and turned it around completely."</p>
+          <span class="review-source">Google Review</span>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#d9a441"><path d="M12 2l2.9 6.26 6.9.6-5.2 4.6 1.6 6.74L12 16.9l-6.2 3.3 1.6-6.74-5.2-4.6 6.9-.6z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#d9a441"><path d="M12 2l2.9 6.26 6.9.6-5.2 4.6 1.6 6.74L12 16.9l-6.2 3.3 1.6-6.74-5.2-4.6 6.9-.6z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#d9a441"><path d="M12 2l2.9 6.26 6.9.6-5.2 4.6 1.6 6.74L12 16.9l-6.2 3.3 1.6-6.74-5.2-4.6 6.9-.6z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#d9a441"><path d="M12 2l2.9 6.26 6.9.6-5.2 4.6 1.6 6.74L12 16.9l-6.2 3.3 1.6-6.74-5.2-4.6 6.9-.6z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#d9a441"><path d="M12 2l2.9 6.26 6.9.6-5.2 4.6 1.6 6.74L12 16.9l-6.2 3.3 1.6-6.74-5.2-4.6 6.9-.6z"/></svg>
+          </div>
+          <p>"Fast, efficient, and easy to work with &mdash; highly recommended."</p>
+          <span class="review-source">Google Review</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE AREA + CONTACT -->
+  <section class="panel-paper" id="contact">
+    <div class="wrap reveal">
+      <p class="eyebrow">Service Area &amp; Contact</p>
+      <h2 class="section-title display">Based in Forney. Ready this week.</h2>
+      <div class="area-grid" style="margin-top:48px;">
+        <ul class="info-list">
+          <li>
+            <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div>
+              <h4>Location</h4>
+              <p>Based near Forney, TX 75126 &mdash; serving Forney and the surrounding communities.</p>
+            </div>
+          </li>
+          <li>
+            <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+            <div>
+              <h4>Availability</h4>
+              <p>Call or text anytime &mdash; we'll work you into the schedule and confirm a time that fits.</p>
+            </div>
+          </li>
+          <li>
+            <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13 1 .36 1.99.69 2.94a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.14-1.27a2 2 0 0 1 2.11-.45c.95.33 1.94.56 2.94.69A2 2 0 0 1 22 16.92z"/></svg></span>
+            <div>
+              <h4>Quotes</h4>
+              <p>Send a few photos of the yard by text and we'll get back to you with a price the same day.</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="contact-card">
+          <h3 class="display">Get a Quote</h3>
+          <p style="margin:0;color:#e7e2d2;line-height:1.55;">Fastest way in is a call or text &mdash; tell us the address and what the yard needs.</p>
+          <a class="phone-link" href="tel:+14698330749">(469) 833-0749</a>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="tel:+14698330749">Call</a>
+            <a class="btn btn-ghost" href="sms:+14698330749">Text</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="f-brand display">Ace Lawn Services</span>
+    <span>(469) 833-0749 &nbsp;&middot;&nbsp; Forney, TX 75126 &nbsp;&middot;&nbsp; 4.9★ on Google (13 reviews)</span>
+  </div>
+</footer>
+
+<script>
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var items = document.querySelectorAll('.reveal');
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+      });
+    }, {threshold:0.15});
+    items.forEach(function(el){ obs.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+
+</body>
+</html>
